@@ -1,3 +1,4 @@
+import { FloatingPanel, type PanelPosition } from "../../../shared/ui/workspace/FloatingPanel";
 import ButtonControl from "../../../shared/ui/controls/ButtonControl";
 import SliderControl from "../../../shared/ui/controls/SliderControl";
 import CheckboxControl from "../../../shared/ui/controls/CheckboxControl";
@@ -10,8 +11,8 @@ import "./Odontograph.css";
 import { createReferenceWheel, periodicSpacing } from "../model/patternGenerators";
 import { applyToothPattern } from "../model/toothPattern";
 import { quaternionFromAxisAngle } from "../../../shared/math/quaternion";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Canvas3D, type Canvas3DFrame } from "../../../shared/graphics3d/Canvas3D";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Canvas3D, type Canvas3DFrame, type Canvas3DHandle } from "../../../shared/graphics3d/Canvas3D";
 import { createCamera3D } from "../../../shared/graphics3d/camera";
 import { createOrbitController } from "../../../shared/graphics3d/orbitController";
 import { Renderer3D } from "../../../shared/graphics3d/renderer3D";
@@ -38,20 +39,29 @@ interface WheelViewerProps {
   readonly contourPaths: readonly ContourPath3D[];
 }
 
+function createInitialWheelCamera() {
+  const camera = createCamera3D();
+  camera.distance = 24;
+  camera.near = 0.1;
+  const rotation = quaternionFromAxisAngle({ x: 1, y: 1, z: 0 }, Math.PI / 6);
+  if (rotation) camera.rotation = rotation;
+  return camera;
+}
+
 function WheelViewer({
   title,
   mesh,
   contourPaths,
 }: WheelViewerProps) {
   const [renderer] = useState(() => new Renderer3D());
-  const [camera] = useState(() => {
-    const instance = createCamera3D();
-    instance.distance = 24;
-    instance.near = 0.1;
-    const rotation = quaternionFromAxisAngle({ x: 1, y: 1, z: 0 }, Math.PI / 6);
-    if (rotation) instance.rotation = rotation;
-    return instance;
-  });
+  const [camera] = useState(createInitialWheelCamera);
+  const canvasHandle = useRef<Canvas3DHandle>(null);
+
+  function resetView() {
+    canvasHandle.current?.resetInteraction();
+    // Behåll objektidentiteten som renderaren och kontrollern delar.
+    Object.assign(camera, createInitialWheelCamera());
+  }
 
   useEffect(() => () => renderer.dispose(), [renderer]);
 
@@ -80,13 +90,14 @@ function WheelViewer({
   );
 
   return (
-    <Viewport title={title} footer={`${mesh.triangles.length.toLocaleString("sv-SE")} trianglar · Rotera / zooma`}>
-      <Canvas3D onCanvasReady={handleCanvasReady} render={render} />
+    <Viewport title={title} onResetView={resetView} footer={`${mesh.triangles.length.toLocaleString("sv-SE")} trianglar · Rotera / zooma`}>
+      <Canvas3D ref={canvasHandle} onCanvasReady={handleCanvasReady} render={render} />
     </Viewport>
   );
 }
 
 export default function Odontograph() {
+  const [panelPosition, setPanelPosition] = useState<PanelPosition>({ x: 8, y: 8 });
   const [activeTool, setActiveTool] = useState<string | null>(null);
   const [original] = useState(() => createReferenceWheel(createDemoPatternWheel()));
   const [lowerHalf, setLowerHalf] = useState(false);
@@ -209,12 +220,13 @@ export default function Odontograph() {
 
       <Workspace
         toolbar={<ToolBar tools={tools} activeTool={activeTool} onToolChange={setActiveTool} />}
-        panel={activeTool && (
-          <div className="odontograph-tool">
-            <header>
-              <strong>{activeTool === "construction" ? "Konstruktion" : "Taggens form"}</strong>
-              <ButtonControl variant="ghost" aria-label="Stäng verktyg" onClick={() => setActiveTool(null)}>×</ButtonControl>
-            </header>
+        overlay={activeTool && (
+          <FloatingPanel
+            title={activeTool === "construction" ? "Konstruktion" : "Taggens form"}
+            position={panelPosition}
+            onPositionChange={setPanelPosition}
+            onClose={() => setActiveTool(null)}
+          >
             {activeTool === "construction" ? (
               <div className="odontograph-tool__content">
 
@@ -294,7 +306,7 @@ export default function Odontograph() {
                 </div>
               </div>
             )}
-          </div>
+          </FloatingPanel>
         )}
       >
         <SplitView initialRatio={0.55}

@@ -1,0 +1,37 @@
+.floating-panel {
+    position: absolute;
+    z-index: 5;
+    width: min(280px, calc(100% - 16px));
+    max-height: calc(100% - 16px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--workspace-panel, #202e3b);
+    border: 1px solid var(--workspace-border, #394553);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #0005;
+}
+
+.floating-panel__header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: 4px;
+    background: #ffffff08;
+}
+
+.floating-panel__handle {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.floating-panel__handle:active { cursor: grabbing; }
+.floating-panel__header .button-control { padding: 5px 9px; }
+.floating-panel__body { min-height: 0; overflow: auto; padding: 12px; }
+.floating-panel__body[hidden] { display: none; }

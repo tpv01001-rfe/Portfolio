@@ -16,11 +16,12 @@ interface WheelViewer2DProps {
  * Visar samma kontur som används när hjulets 3D-nät skapas.
  * All geometri ligger i millimeter; Canvas2D sköter koordinatsystemet.
  */
+function createInitialViewport(): Viewport2D {
+  return { center: { x: 0, y: 0 }, scale: 18 };
+}
+
 export function WheelViewer2D({ wheel, title }: WheelViewer2DProps) {
-  const [viewport, setViewport] = useState<Viewport2D>({
-    center: { x: 0, y: 0 },
-    scale: 18,
-  });
+  const [viewport, setViewport] = useState<Viewport2D>(createInitialViewport);
 
   const [showPoints, setShowPoints] = useState(false);
 
@@ -73,6 +74,7 @@ export function WheelViewer2D({ wheel, title }: WheelViewer2DProps) {
   return (
     <Viewport
       title={title}
+      onResetView={() => setViewport(createInitialViewport())}
       actions={(
         <CheckboxControl
           label="Konturpunkter"

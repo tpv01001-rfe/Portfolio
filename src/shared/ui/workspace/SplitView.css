@@ -1,9 +1,52 @@
 .workspace-split {
     display: grid;
-    grid-template-columns: minmax(0, var(--workspace-ratio)) minmax(0, var(--workspace-rest));
-    gap: 8px;
+    grid-template-columns:
+        minmax(0, var(--workspace-ratio))
+        12px
+        minmax(0, var(--workspace-rest));
+    min-width: 0;
 }
-.workspace-split > div { min-width: 0; }
+.workspace-split__pane { min-width: 0; }
+.workspace-split__handle {
+    display: grid;
+    place-items: center;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    min-height: 0;
+    border-radius: 4px;
+}
+.workspace-split__handle::before {
+    content: "";
+    width: 3px;
+    height: 36px;
+    border-radius: 3px;
+    background: var(--workspace-border, #394553);
+}
+.workspace-split__handle:hover::before,
+.workspace-split__handle:focus-visible::before,
+.workspace-split[data-dragging="true"] .workspace-split__handle::before {
+    background: var(--input-accent, var(--workspace-accent, #40c7c2));
+}
+.workspace-split__handle:focus-visible {
+    outline: 2px solid var(--workspace-accent, #40c7c2);
+    outline-offset: -2px;
+}
 @container (max-width: 680px) {
-    .workspace-split { grid-template-columns: minmax(0, 1fr); }
+    .workspace-split {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 8px;
+    }
+    .workspace-split__handle { display: none; }
+}
+
+/* Behåll React-trädet men ta bort dolda element ur layouten. */
+.workspace-split__pane[hidden],
+.workspace-split__handle[hidden] {
+    display: none;
+}
+
+.workspace-split:not([data-maximized="none"]) {
+    grid-template-columns: minmax(0, 1fr);
+    --workspace-view-height: clamp(340px, 72vh, 850px);
 }

@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { CSSProperties } from "react";
 import type { CameraController } from
     "../controllers/CameraController";
@@ -25,14 +25,25 @@ export type Canvas3DProps = {
     ) => CameraController;
 };
 
-export function Canvas3D({
+export interface Canvas3DHandle {
+    resetInteraction(): void;
+}
+
+export const Canvas3D = forwardRef<Canvas3DHandle, Canvas3DProps>(function Canvas3D({
     render,
     className,
     style,
     onCanvasReady,
-}: Canvas3DProps) {
+}: Canvas3DProps, ref) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const renderRef = useRef(render);
+    const controllerRef = useRef<CameraController | null>(null);
+
+    useImperativeHandle(ref, () => ({
+        resetInteraction() {
+            controllerRef.current?.resetInteraction?.();
+        },
+    }), []);
 
     const onCanvasReadyRef = useRef(onCanvasReady);
 
@@ -54,8 +65,10 @@ export function Canvas3D({
 
         // const cleanupController =
         //     onCanvasReadyRef.current?.(canvas);
+        //controllerRef.current = controller ?? null;
         const controller =
   onCanvasReadyRef.current?.(canvas);
+        controllerRef.current = controller ?? null;
 
         let frameId = 0;
         let previousTime = 0;
@@ -124,6 +137,7 @@ export function Canvas3D({
         return () => {
             cancelAnimationFrame(frameId);
             observer.disconnect();
+            controllerRef.current = null;
             controller?.dispose();
         };
     }, []);
@@ -140,4 +154,4 @@ export function Canvas3D({
             }}
         />
     );
-}
+});

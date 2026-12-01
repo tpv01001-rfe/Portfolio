@@ -260,6 +260,16 @@ export function createOrbitController(
   );
 
   return {
+    resetInteraction() {
+      stopInertia();
+      const pointerId = activePointerId;
+      activePointerId = null;
+      isPanning = false;
+      if (pointerId !== null && canvas.hasPointerCapture(pointerId)) {
+        canvas.releasePointerCapture(pointerId);
+      }
+    },
+
     update(deltaTime: number) {
       if (!enableInertia || activePointerId !== null) {
         return;
