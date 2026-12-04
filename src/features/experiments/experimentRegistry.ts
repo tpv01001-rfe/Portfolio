@@ -23,6 +23,15 @@ export const experimentRegistry = {
       import("./molecular-viewer/MolecularViewer")
     ),
   },
+  "drag-and-drop": {
+    title: "Drag & Drop Lab",
+    description: "Experiment med dragoperationer, "
+        + "snapping och drop zones.",
+    icon: "⠿",
+    component: lazy(() =>
+        import("./drag-and-drop/DragLab")
+    ),
+},
 } satisfies Record<string, ExperimentDefinition>;
 
 export type ExperimentId = keyof typeof experimentRegistry;

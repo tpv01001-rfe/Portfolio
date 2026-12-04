@@ -1,0 +1,43 @@
+/* .curve-lab-page__eyebrow, */
+.dashboard-sidebar__eyebrow,
+.dashboard-topbar__eyebrow,
+.dashboard-hero__eyebrow,
+.dashboard-sidebar__footer-label {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(130, 220, 255, 0.72);
+}
+
+/* .dashboard-hero__title, */
+.dashboard-sidebar__title,
+.dashboard-topbar__title,
+.curve-lab-page__title,
+.dashboard-card__title {
+  margin: 0;
+}
+
+.dashboard-sidebar__toggle,
+.dashboard-topbar__button,
+.dashboard-card__action,
+.dashboard-sidebar__nav-item {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.82);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.dashboard-sidebar__toggle:hover,
+.dashboard-topbar__button:hover,
+.dashboard-card__action:hover,
+.dashboard-sidebar__nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(120, 220, 255, 0.28);
+  color: #fff;
+}
+

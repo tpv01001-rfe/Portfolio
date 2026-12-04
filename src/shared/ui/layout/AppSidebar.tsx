@@ -1,3 +1,4 @@
+import { ScrollArea } from "../scroll-area/ScrollArea";
 
 import type { ActiveView } from "./navigation";
 import { navItems } from "./navigation";
@@ -56,6 +57,7 @@ export function AppSidebar({
         </button>
       </div>
 
+      <ScrollArea className="dashboard-sidebar__scroll" label="Sidomeny">
       <nav className="dashboard-sidebar__nav">
         {!isSidebarCollapsed && (
           <div className="dashboard-sidebar__section-label">
@@ -109,6 +111,7 @@ export function AppSidebar({
           );
         })}
       </nav>
+      </ScrollArea>
 
       {!isSidebarCollapsed && (
         <div className="dashboard-sidebar__footer">
