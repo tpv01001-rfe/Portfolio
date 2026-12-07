@@ -7,6 +7,7 @@ import { Viewport } from "../../../shared/ui/workspace/Viewport";
 import { useDrag } from "../../../shared/interaction/drag/useDrag";
 import { alongAxis, composeConstraints, withinBounds, radialSnap } from "../../../shared/interaction/drag/dragConstraints";
 import "./DragLab.css";
+import ElasticTree from "./ElasticTree";
 
 // De två tillåtna radierna i Radial Snap.
 const inner = 2.4;
@@ -57,7 +58,7 @@ const initialView = (): Viewport2D => ({
     }, scale: 35
 });
 export default function DragLab() {
-    const [mode, setMode] = useState<"html" | "geometry" | "radial">("html");
+    const [mode, setMode] = useState<"html" | "geometry" | "radial" | "elastic">("html");
     const [constraintMode, setConstraintMode] = useState<"free" | "x" | "y" | "bounds">("free");
     const [radial, setRadial] = useState(initialRadial);
     const [boxes, setBoxes] = useState(initialBoxes);
@@ -283,6 +284,16 @@ export default function DragLab() {
                 >
                     Radial Snap
                 </ButtonControl>
+                <ButtonControl
+                    variant="toggle"
+                    active={mode === "elastic"}
+                    onClick={() => {
+                        drag.cancel();
+                        setMode("elastic");
+                    }}
+                >
+                    Elastic Tree
+                </ButtonControl>
             </div>
 
             {mode === "html" && (
@@ -304,6 +315,7 @@ export default function DragLab() {
                 </div>
             )}
 
+            {mode === "elastic" ? <ElasticTree /> : (
             <div className="drag-lab__layout">
                 <Viewport
                     title={mode === "html"
@@ -368,6 +380,7 @@ export default function DragLab() {
                     </p>
                 </aside>
             </div>
+            )}
         </div>
     );
 }
