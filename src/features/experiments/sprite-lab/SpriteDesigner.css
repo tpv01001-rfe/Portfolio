@@ -1,0 +1,95 @@
+.sprite-designer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+    gap: 16px;
+    margin-top: 16px;
+}
+.sprite-designer__stage {
+    height: 360px;
+    margin-top: 12px;
+    border: 1px solid #354454;
+    border-radius: 8px;
+    overflow: hidden;
+    background: conic-gradient(#34414c 25%, #43525f 0 50%, #34414c 0 75%, #43525f 0) 0 0 / 24px 24px;
+}
+.sprite-designer__stage[data-background="dark"] { background: #111820; }
+.sprite-designer__stage[data-background="light"] { background: #eeeeee; }
+.sprite-designer__settings { display: grid; gap: 12px; min-width: 0; }
+.sprite-designer fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid #354454; border-radius: 8px; display: grid; gap: 12px; }
+.sprite-designer legend { color: #c9a35e; padding: 0 6px; }
+.sprite-designer__colors { display: flex; flex-wrap: wrap; gap: 12px; }
+.sprite-designer label { display: flex; align-items: center; gap: 8px; }
+.sprite-designer select { background: #192630; color: #e4edf4; border: 1px solid #526273; border-radius: 4px; padding: 5px; }
+@media (max-width: 850px) { .sprite-designer { grid-template-columns: minmax(0, 1fr); } }
+
+/* Grid-elementet får inte sträckas till reglagekolumnens höjd. */
+.sprite-designer {
+    align-items: start;
+}
+
+.sprite-designer__preview {
+    min-width: 0;
+    align-self: start;
+}
+
+@media (min-width: 851px) and (min-height: 550px) {
+    .sprite-designer__preview {
+        position: sticky;
+        top: var(--sprite-designer-sticky-top, 200px);
+    }
+
+    .sprite-designer__stage {
+        height: clamp(200px, calc(100dvh - 440px), 360px);
+    }
+}
+
+/* Kompakt palett för att lämna plats åt den fasta förhandsvisningen. */
+.sprite-material-palette {
+    margin-top: 12px;
+    min-width: 0;
+}
+
+.sprite-material-palette__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: #c9a35e;
+    font-size: 12px;
+}
+
+.sprite-material-palette__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: 5px;
+}
+
+.sprite-material-tile {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px 2px;
+    border: 1px solid #354454;
+    border-radius: 6px;
+    background: #192630;
+    color: #e4edf4;
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.sprite-material-tile canvas {
+    width: 40px;
+    height: 40px;
+}
+
+.sprite-material-tile:hover,
+.sprite-material-tile[aria-pressed="true"] {
+    border-color: #c9a35e;
+}
+
+.sprite-material-tile:focus-visible {
+    outline: 2px solid #e4c78c;
+    outline-offset: 2px;
+}

@@ -26,12 +26,18 @@ export const experimentRegistry = {
   "drag-and-drop": {
     title: "Drag & Drop Lab",
     description: "Experiment med dragoperationer, "
-        + "snapping och drop zones.",
+      + "snapping och drop zones.",
     icon: "⠿",
     component: lazy(() =>
-        import("./drag-and-drop/DragLab")
+      import("./drag-and-drop/DragLab")
     ),
-},
+  },
+  "sprite-lab": {
+    title: "Sprite Lab",
+    description: "Återanvändbara bildresurser och sprites i Canvas2D.",
+    icon: "▧",
+    component: lazy(() => import("./sprite-lab/SpriteLab")),
+  },
 } satisfies Record<string, ExperimentDefinition>;
 
 export type ExperimentId = keyof typeof experimentRegistry;

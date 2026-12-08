@@ -1,5 +1,5 @@
 
-import type { Vec3 } from "../../math/vec3";
+import type { Vec3 } from "../math/vec3";
 
 import {
   addVec3,
@@ -7,7 +7,7 @@ import {
   dotVec3,
   normalizeVec3,
   lengthSquaredVec3,
-} from "../../math/vec3";
+} from "../math/vec3";
 
 export type BlinnPhongMaterial = {
   ambient: number;

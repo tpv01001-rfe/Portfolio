@@ -1,6 +1,6 @@
 
 import type { ColorRGBA } from "../rasterizer/framebuffer";
-import type { LinearRGB } from "../lighting/blinnPhongColor";
+import type { LinearRGB } from "../../lighting/blinnPhongColor";
 
 /**
  * Omvandlar en linjär färgkomponent till sRGB.

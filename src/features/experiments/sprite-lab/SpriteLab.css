@@ -1,0 +1,31 @@
+.sprite-lab {
+    --input-accent: #c9a35e;
+    min-width: 0;
+}
+.sprite-lab__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.sprite-lab__actions label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+}
+.sprite-lab__actions input { max-width: 100%; }
+.sprite-lab__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 14px;
+    margin: 14px 0;
+}
+.sprite-lab__stage {
+    height: 400px;
+    border: 1px solid #354454;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #101923;
+}

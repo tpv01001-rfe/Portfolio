@@ -5,7 +5,7 @@ import { projectPoint3D } from "./projection";
 import { transformVec4Mat4 } from "../math/mat4";
 import { normalizeVec3 } from "../math/vec3";
 import { transformNormal } from "./transformNormal";
-import { calculateBlinnPhongColor, type SurfaceLight, type SurfaceMaterial } from "./lighting";
+import { calculateBlinnPhongColor, type SurfaceLight, type SurfaceMaterial } from "../lighting";
 import {
   createFramebuffer, clearFramebuffer, rasterizeGouraudTriangle,
   rasterizePhongTriangle, createRasterProfile,

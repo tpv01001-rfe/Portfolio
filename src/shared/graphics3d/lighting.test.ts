@@ -5,7 +5,7 @@ import {
   calculateBlinnPhong,
   type BlinnPhongMaterial,
   type DirectionalLight,
-} from "./lighting/blinnPhong";
+} from "../lighting/blinnPhong";
 
 import type { Vec3 } from "../math/vec3";
 

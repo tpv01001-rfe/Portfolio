@@ -6,7 +6,7 @@ import {
   normalizeVec3,
   dotVec3,
   type Vec3,
-} from "../../math/vec3";
+} from "../math/vec3";
 
 export type LinearRGB = {
   r: number;
@@ -330,5 +330,46 @@ export function calculateBlinnPhongColor({
       color.b * ambientColor.b * ambient +
       color.b * lightColor.b * diffuse +
       specularColor.b * lightColor.b * specular,
+  };
+}
+
+// För ortografiska vyer är betraktarriktningen konstant.
+// Halvvektorn kan därför förberedas en gång för hela bilden.
+export type PreparedOrthographicLighting = PreparedLighting & {
+  halfVector: Vec3;
+};
+
+export function prepareOrthographicLighting(
+  light: SurfaceLight,
+  material: SurfaceMaterial,
+  viewDirection: Vec3
+): PreparedOrthographicLighting {
+  const prepared = prepareBlinnPhongLighting(light, material);
+  const view = normalizeVec3(viewDirection);
+  const halfVector = normalizeVec3(addVec3(prepared.lightDirection, view));
+
+  return { ...prepared, halfVector };
+}
+
+// Normalen måste redan vara normaliserad.
+export function calculateOrthographicBlinnPhongColor(
+  normal: Vec3,
+  prepared: PreparedOrthographicLighting
+): LinearRGB {
+  const diffuse = Math.max(0, dotVec3(normal, prepared.lightDirection));
+  let specular = 0;
+
+  if (diffuse > 0) {
+    const ndoth = Math.max(0, dotVec3(normal, prepared.halfVector));
+    specular = Math.pow(ndoth, prepared.shininess);
+  }
+
+  return {
+    r: prepared.ambientColor.r + prepared.diffuseColor.r * diffuse
+      + prepared.specularColor.r * specular,
+    g: prepared.ambientColor.g + prepared.diffuseColor.g * diffuse
+      + prepared.specularColor.g * specular,
+    b: prepared.ambientColor.b + prepared.diffuseColor.b * diffuse
+      + prepared.specularColor.b * specular,
   };
 }

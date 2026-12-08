@@ -25,7 +25,7 @@ import {
   type SurfaceLight,
   type SurfaceMaterial,
   type LinearRGB,
-} from "../lighting";
+} from "../../lighting";
 
 
 import {

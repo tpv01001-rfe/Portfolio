@@ -1,4 +1,4 @@
-import type { SurfaceMaterial } from "../../../shared/graphics3d/lighting";
+import type { SurfaceMaterial } from "../../../shared/lighting";
 import type { ContourPath3D } from "../../../shared/graphics3d/depthTestedContours";
 import type { PatternWheel } from "../model/patternWheel";
 import { createWheelContour } from "./wheelContour";
