@@ -9,20 +9,6 @@ type ExperimentDefinition = {
 };
 
 export const experimentRegistry = {
-  nurbs: {
-    title: "NURBS",
-    description: "Experiment med NURBS-kurvor och ytor.",
-    icon: "∿",
-    component: lazy(() => import("./nurbs/Nurbs")),
-  },
-  "molecular-viewer": {
-    title: "Molecular Viewer",
-    description: "Interaktiv molekylvisualisering (som gamla Java-appleten).",
-    icon: "⚛",
-    component: lazy(() =>
-      import("./molecular-viewer/MolecularViewer")
-    ),
-  },
   "drag-and-drop": {
     title: "Drag & Drop Lab",
     description: "Experiment med dragoperationer, "
@@ -37,6 +23,12 @@ export const experimentRegistry = {
     description: "Återanvändbara bildresurser och sprites i Canvas2D.",
     icon: "▧",
     component: lazy(() => import("./sprite-lab/SpriteLab")),
+  },
+    nurbs: {
+    title: "NURBS",
+    description: "Experiment med NURBS-kurvor och ytor.",
+    icon: "∿",
+    component: lazy(() => import("./nurbs/Nurbs")),
   },
 } satisfies Record<string, ExperimentDefinition>;
 

@@ -4,8 +4,8 @@ import type { Canvas2DRenderContext } from "../../../shared/graphics2d/canvas2DT
 import type { Viewport2D } from "../../../shared/graphics2d/viewport2D";
 import { drawSprite } from "../../../shared/graphics2d/spriteRenderer2D";
 import { createDiscSprite } from "../../../shared/sprites/procedural/discSpriteGenerator";
-import { defaultDiscSettings } from "../../../shared/sprites/procedural/discSpriteTypes";
-import type { DiscSpriteSettings } from "../../../shared/sprites/procedural/discSpriteTypes";
+import { defaultDiscSettings, defaultRimSettings } from "../../../shared/sprites/procedural/discSpriteTypes";
+import type { DiscSpriteSettings, RimSettings } from "../../../shared/sprites/procedural/discSpriteTypes";
 import SliderControl from "../../../shared/ui/controls/SliderControl";
 import ButtonControl from "../../../shared/ui/controls/ButtonControl";
 import SpriteMaterialPalette from "./SpriteMaterialPalette";
@@ -13,15 +13,15 @@ import "./SpriteDesigner.css";
 
 const initialView: Viewport2D = { center: { x: 0, y: 0 }, scale: 45 };
 
-type NumericKey = Exclude<keyof DiscSpriteSettings, "baseColor" | "borderColor">;
+type NumericKey = Exclude<keyof DiscSpriteSettings, "baseColor" | "borderColor" | "rim">;
 
 export default function SpriteDesigner() {
-    const [settings, setSettings] = useState(defaultDiscSettings);
+    const [settings, setSettings] = useState<DiscSpriteSettings>({ ...defaultDiscSettings, rim: defaultRimSettings });
     const [viewport, setViewport] = useState(initialView);
     const [background, setBackground] = useState("checker");
 
     // Bilden genereras endast när materialets parametrar ändras.
-    const sprite = useMemo(() => createDiscSprite(settings), [settings]);
+
 
     function update<K extends keyof DiscSpriteSettings>(key: K, value: DiscSpriteSettings[K]) {
         setSettings(previous => ({ ...previous, [key]: value }));
@@ -48,6 +48,37 @@ export default function SpriteDesigner() {
         );
     }
 
+    // Kantens inställningar hålls åtskilda från ytans materialrecept.
+    const [rimEnabled, setRimEnabled] = useState(true);
+    const rim = settings.rim ?? defaultRimSettings;
+
+    const sprite = useMemo(() => createDiscSprite({
+        ...settings,
+        rim: rimEnabled ? settings.rim : undefined
+    }), [settings, rimEnabled]);
+
+    function updateRim<K extends keyof RimSettings>(key: K, value: RimSettings[K]) {
+        setSettings(previous => ({
+            ...previous,
+            rim: { ...(previous.rim ?? defaultRimSettings), [key]: value }
+        }));
+    }
+
+    function rimSlider(key: Exclude<keyof RimSettings, "specularColor">,
+        label: string, min: number, max: number, step: number) {
+        return (
+            <SliderControl
+                key={key}
+                label={label}
+                min={min}
+                max={max}
+                step={step}
+                value={rim[key]}
+                onChange={value => updateRim(key, value)}
+            />
+        );
+    }
+
     function render(context: Canvas2DRenderContext) {
         drawSprite(context, {
             sprite,
@@ -62,7 +93,10 @@ export default function SpriteDesigner() {
         <section className="sprite-designer">
             <div className="sprite-designer__preview">
                 <div className="sprite-lab__actions">
-                    <ButtonControl onClick={() => setSettings(defaultDiscSettings)}>
+                    <ButtonControl onClick={() => {
+                        setSettings({ ...defaultDiscSettings, rim: defaultRimSettings });
+                        setRimEnabled(true);
+                    }}>
                         Återställ allt
                     </ButtonControl>
                     <ButtonControl onClick={() => setViewport(initialView)}>
@@ -133,6 +167,26 @@ export default function SpriteDesigner() {
                     {slider("diffuse", "Diffus", 0, 1, 0.01)}
                     {slider("specular", "Spekulär", 0, 1, 0.01)}
                     {slider("shininess", "Shininess", 1, 128, 1)}
+                </fieldset>
+                <fieldset>
+                    <legend>Kantens geometri och material</legend>
+                    <label>
+                        <input type="checkbox" checked={rimEnabled}
+                            onChange={e => setRimEnabled(e.currentTarget.checked)} />
+                        Ljussatt kant
+                    </label>
+                    {rimEnabled && <>
+                        {rimSlider("curvature", "Kantens välvning", 0, 1, 0.01)}
+                        {rimSlider("ambient", "Ambient", 0, 1, 0.01)}
+                        {rimSlider("diffuse", "Diffus", 0, 1, 0.01)}
+                        {rimSlider("specular", "Spekulär", 0, 1, 0.01)}
+                        {rimSlider("shininess", "Shininess", 1, 128, 1)}
+                        <label>
+                            Spekulär färg
+                            <input type="color" value={rim.specularColor}
+                                onChange={e => updateRim("specularColor", e.currentTarget.value)} />
+                        </label>
+                    </>}
                 </fieldset>
                 <fieldset>
                     <legend>Bildresurs</legend>

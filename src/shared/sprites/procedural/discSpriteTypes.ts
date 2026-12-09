@@ -24,6 +24,24 @@ export interface SpriteImageSettings {
 }
 
 // Behåll det platta kontraktet för befintliga anrop.
+export interface RimSettings {
+    readonly curvature: number;
+    readonly ambient: number;
+    readonly diffuse: number;
+    readonly specular: number;
+    readonly shininess: number;
+    readonly specularColor: string;
+}
+
+export const defaultRimSettings: RimSettings = {
+    curvature: 0.65,
+    ambient: 0.35,
+    diffuse: 0.65,
+    specular: 0.45,
+    shininess: 40,
+    specularColor: "#ffe2a6",
+};
+
 export interface DiscSpriteSettings extends
     SpriteMaterialRecipe,
     DiscGeometry,
@@ -31,6 +49,8 @@ export interface DiscSpriteSettings extends
     SpriteImageSettings {
 
     readonly borderColor: string;
+    // Utelämnad kantprofil bevarar äldre anrops utseende.
+    readonly rim?: RimSettings;
 }
 
 export const defaultDiscSettings: DiscSpriteSettings = {
