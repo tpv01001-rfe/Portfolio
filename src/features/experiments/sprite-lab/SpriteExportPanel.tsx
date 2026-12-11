@@ -10,6 +10,11 @@ import {
 
 import SliderControl from "../../../shared/ui/controls/SliderControl";
 import "./SpriteExportPanel.css";
+import ButtonControl from "../../../shared/ui/controls/ButtonControl";
+import {
+    SelectControl,
+    type SelectOption
+} from "../../../shared/ui/controls/SelectControl";
 
 interface SpriteExportPanelProps {
     // Designern bestämmer hur bilden skapas. Panelen känner inte till geometrin.
@@ -69,28 +74,34 @@ export default function SpriteExportPanel({
         }
     }
 
+    const formatOptions: SelectOption<SpriteImageFormat>[] = [
+        { value: "png", label: "PNG" },
+        { value: "webp", label: "WebP" }
+    ];
+
+    const resolutionOptions: SelectOption<number>[] =
+        [128, 256, 512, 1024].map(size => ({
+            value: size,
+            label: `${size} × ${size}`
+        }));
+
     return (
         <fieldset className="sprite-export" disabled={busy}>
             <legend>Bildexport</legend>
 
-            <label>
-                Bildformat
-                <select value={format}
-                    onChange={event => setFormat(event.currentTarget.value === "webp" ? "webp" : "png")}>
-                    <option value="png">PNG</option>
-                    <option value="webp">WebP</option>
-                </select>
-            </label>
+            <SelectControl
+                label="Bildformat"
+                value={format}
+                options={formatOptions}
+                onChange={setFormat}
+            />
 
-            <label>
-                Exportupplösning
-                <select value={resolution}
-                    onChange={event => setResolution(Number(event.currentTarget.value))}>
-                    {[128, 256, 512, 1024].map(size => (
-                        <option key={size} value={size}>{size} × {size}</option>
-                    ))}
-                </select>
-            </label>
+            <SelectControl
+                label="Exportupplösning"
+                value={resolution}
+                options={resolutionOptions}
+                onChange={setResolution}
+            />
 
             {format === "webp" ? (
                 <>
@@ -110,10 +121,12 @@ export default function SpriteExportPanel({
 
             <small>{resolution * resolution * 4 / 1024} KiB rå RGBA-data.</small>
 
-            <button type="button" className="sprite-export__button"
-                onClick={handleExport} disabled={busy}>
+            <ButtonControl
+                onClick={handleExport}
+                disabled={busy}
+            >
                 {busy ? "Exporterar…" : `Exportera ${format.toUpperCase()}`}
-            </button>
+            </ButtonControl>
 
             <div className="sprite-export__status" aria-live="polite">
                 {error && <p role="alert">{error}</p>}

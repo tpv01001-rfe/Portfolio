@@ -4,6 +4,7 @@ import { createDiscTypeScript } from "../../../shared/sprites/recipes/discTypeSc
 import { downloadSpriteImage } from "../../../shared/sprites/export/spriteImageExport";
 import "./SpriteTypeScriptPanel.css";
 import "./SpriteExportPanel.css";
+import ButtonControl from "../../../shared/ui/controls/ButtonControl";
 
 interface SpriteTypeScriptPanelProps {
     readonly createRecipe: () => DiscRecipe;
@@ -52,10 +53,20 @@ export default function SpriteTypeScriptPanel({ createRecipe }: SpriteTypeScript
                 <pre><code>{code}</code></pre>
             </details>
             <div className="sprite-ts-actions">
-                <button type="button" className="sprite-export__button" disabled={busy}
-                    onClick={copyCode}>Kopiera kod</button>
-                <button type="button" className="sprite-export__button" disabled={busy}
-                    onClick={saveCode}>Spara .ts</button>
+                <div className="sprite-ts-actions">
+                    <ButtonControl
+                        disabled={busy}
+                        onClick={copyCode}
+                    >
+                        Kopiera kod
+                    </ButtonControl>
+                    <ButtonControl
+                        disabled={busy}
+                        onClick={saveCode}
+                    >
+                        Spara .ts
+                    </ButtonControl>
+                </div>
             </div>
             <div className="sprite-export__status" aria-live="polite">
                 {message && <p>{message}</p>}

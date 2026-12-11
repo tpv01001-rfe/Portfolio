@@ -4,6 +4,7 @@ import { parseDiscRecipe, serializeDiscRecipe } from "../../../shared/sprites/re
 import type { DiscRecipe } from "../../../shared/sprites/recipes/discRecipe";
 import { downloadSpriteImage } from "../../../shared/sprites/export/spriteImageExport";
 import "./SpriteExportPanel.css";
+import ButtonControl from "../../../shared/ui/controls/ButtonControl";
 
 interface SpriteRecipePanelProps {
     readonly createRecipe: () => DiscRecipe;
@@ -59,9 +60,12 @@ export default function SpriteRecipePanel({ createRecipe, onImport }: SpriteReci
         <fieldset className="sprite-export">
             <legend>JSON-recept</legend>
             <small>Spara eller återställ spritens redigerbara parametrar.</small>
-            <button type="button" className="sprite-export__button" disabled={busy} onClick={saveRecipe}>
+            <ButtonControl
+                disabled={busy}
+                onClick={saveRecipe}
+            >
                 Exportera recept
-            </button>
+            </ButtonControl>
             <FileControl
                 label="Importera recept"
                 accept=".json,application/json"
