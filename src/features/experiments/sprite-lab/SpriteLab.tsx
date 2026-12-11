@@ -9,6 +9,7 @@ import ButtonControl from "../../../shared/ui/controls/ButtonControl";
 import SliderControl from "../../../shared/ui/controls/SliderControl";
 import "./SpriteLab.css";
 import SpriteDesigner from "./SpriteDesigner";
+import FileControl from "../../../shared/ui/controls/FileControl";
 
 function createNodeSprite(color: string): Sprite {
     return createSprite(128, 128, ctx => {
@@ -45,6 +46,7 @@ function SpriteDemo() {
     }));
     const [image, setImage] = useState<Sprite | null>(null);
     const [error, setError] = useState("");
+    const [busy, setBusy] = useState(false);
     const [viewport, setViewport] = useState(initialViewport);
     const [sizeMode, setSizeMode] = useState<"world" | "screen">("screen");
     const [opacity, setOpacity] = useState(1);
@@ -54,6 +56,7 @@ function SpriteDemo() {
     async function openImage(file: File): Promise<void> {
         const id = ++requestId.current;
         setError("");
+        setBusy(true);
 
         try {
             const sprite = await loadSprite(file);
@@ -65,6 +68,8 @@ function SpriteDemo() {
             if (id === requestId.current) {
                 setError("Bilden kunde inte läsas.");
             }
+        } finally {
+            setBusy(false);
         }
     }
 
@@ -94,6 +99,7 @@ function SpriteDemo() {
         }
     }
 
+
     return (
         <section className="sprite-lab">
             <div className="sprite-lab__actions">
@@ -108,13 +114,21 @@ function SpriteDemo() {
                 <ButtonControl onClick={() => setViewport(initialViewport())}>
                     Återställ vy
                 </ButtonControl>
-                <label>
+                {/* <label>
                     Lokal bild
                     <input type="file" accept="image/*" onChange={event => {
                         const file = event.currentTarget.files?.[0];
                         if (file) void openImage(file);
-                    }} />
-                </label>
+                    }} />                    
+                </label> */}
+
+                <FileControl
+                                label="Importera bild"
+                                accept="image/*"
+                                variant="toolbar"
+                                disabled={busy}
+                                onSelect={openImage}
+                            />
                 <ButtonControl onClick={() => {
                     requestId.current++;
                     setImage(null);

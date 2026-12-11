@@ -10,12 +10,12 @@ import type { KeyboardEvent } from "react";
 
 import styles from "./SelectControl.module.css";
 
-export interface SelectOption<T extends string> {
+export interface SelectOption<T extends string | number> {
   value: T;
   label: string;
 }
 
-interface SelectControlProps<T extends string> {
+interface SelectControlProps<T extends string | number> {
   label?: string;
   value: T;
   options: SelectOption<T>[];
@@ -24,7 +24,7 @@ interface SelectControlProps<T extends string> {
   placement?: "auto" | "top" | "bottom";
 }
 
-export function SelectControl<T extends string>({
+export function SelectControl<T extends string | number>({
   label,
   value,
   options,

@@ -98,10 +98,12 @@
 }
 
 .checkbox-control__label {
-  color: var(--text-main);
-  line-height: 1.2;
+    color: var(--control-label-color, #b5c5d2);
+    font-size: var(--control-label-size, 12px);
+    font-weight: var(--control-label-weight, 500);
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
 }
-
-
 
 .checkbox-control__input { flex-shrink: 0; }

@@ -16,7 +16,7 @@
 .sprite-designer__stage[data-background="light"] { background: #eeeeee; }
 .sprite-designer__settings { display: grid; gap: 12px; min-width: 0; }
 .sprite-designer fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid #354454; border-radius: 8px; display: grid; gap: 12px; }
-.sprite-designer legend { color: #c9a35e; padding: 0 6px; }
+.sprite-designer legend { color: #dce7ef; padding: 0 6px; }
 .sprite-designer__colors { display: flex; flex-wrap: wrap; gap: 12px; }
 .sprite-designer label { display: flex; align-items: center; gap: 8px; }
 .sprite-designer select { background: #192630; color: #e4edf4; border: 1px solid #526273; border-radius: 4px; padding: 5px; }
@@ -54,7 +54,7 @@
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 6px;
-    color: #c9a35e;
+    color: #dce7ef;
     font-size: 12px;
 }
 
@@ -63,6 +63,7 @@
     grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
     gap: 5px;
 }
+
 
 .sprite-material-tile {
     display: grid;
@@ -84,12 +85,15 @@
     height: 40px;
 }
 
-.sprite-material-tile:hover,
+.sprite-material-tile:hover {
+    border-color: #7194ac;
+}
+
 .sprite-material-tile[aria-pressed="true"] {
     border-color: #c9a35e;
 }
 
 .sprite-material-tile:focus-visible {
-    outline: 2px solid #e4c78c;
+    outline: 2px solid #7194ac;
     outline-offset: 2px;
 }

@@ -1,0 +1,66 @@
+.sprite-ts-preview {
+    min-width: 0;
+    font-size: 12px;
+}
+.sprite-ts-preview summary { 
+    cursor: pointer; 
+    color: inherit; 
+}
+
+.sprite-ts-preview summary:hover {
+    color: #a4c5dc;
+}
+
+.sprite-ts-preview pre {
+    box-sizing: border-box;
+    max-height: 280px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 10px;
+    background: #111820;
+    border: 1px solid #354454;
+    border-radius: 5px;
+    color: #b5c5d2;
+}
+.sprite-ts-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 8px;
+}
+
+/* Kontrolletiketter */
+
+.sprite-export > label {
+    display: grid;
+    gap: 6px;
+    color: #b5c5d2;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Inmatningsfält */
+
+.sprite-export > label > select,
+.sprite-export > label > input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #526273;
+    border-radius: 5px;
+    background: #192630;
+    color: #dce7ef;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Tangentbordsfokus */
+
+.sprite-export > label > select:focus-visible,
+.sprite-export > label > input:focus-visible {
+    outline: 2px solid #7194ac;
+    outline-offset: 2px;
+}

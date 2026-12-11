@@ -1,0 +1,76 @@
+.sprite-export {
+    min-width: 0;
+}
+
+.sprite-export small {
+    color: #a4b4c3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sprite-export .sprite-export__filename {
+    display: grid;
+    gap: 6px;
+}
+
+.sprite-export__filename input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 7px;
+    border: 1px solid #526273;
+    border-radius: 4px;
+    background: #192630;
+    color: #e4edf4;
+    font: inherit;
+}
+
+.sprite-export__button {
+    padding: 9px;
+    border: 1px solid #354652;
+    border-radius: 5px;
+    background: #202e39;
+    color: #dce7ef;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sprite-export__button:hover:not(:disabled) {
+    background: #293b49;
+    border-color: #7194ac;
+}
+
+
+.sprite-export__button:focus-visible,
+.sprite-export__filename input:focus-visible {
+    outline: 2px solid #7194ac;
+    outline-offset: 2px;
+}
+
+.sprite-export__button:hover:not(:disabled) {
+    background: #453722;
+}
+
+.sprite-export__button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.sprite-export__status {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sprite-export__status:empty {
+    display: none;
+}
+
+.sprite-export__status p {
+    margin: 4px 0;
+}
+
+.sprite-export__status [role="alert"] {
+    color: #ffaaa0;
+}

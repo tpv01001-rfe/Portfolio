@@ -17,11 +17,12 @@
 }
 
 .slider-control__label {
-  display: block;
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text-primary);
+    display: block;
+    margin: 0;
+    color: #b5c5d2;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
 }
 
 .slider-control__description {

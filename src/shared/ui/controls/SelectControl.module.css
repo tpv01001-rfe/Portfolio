@@ -4,13 +4,24 @@
   min-width: 0;
 }
 
-.label {
+/* .label2 {
   display: block;
   margin-bottom: 8px;
   font-size: 0.74rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.58);
+} */
+
+.label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--control-label-color, #b5c5d2);
+    font-size: var(--control-label-size, 12px);
+    font-weight: var(--control-label-weight, 500);
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
 }
 
 .trigger {

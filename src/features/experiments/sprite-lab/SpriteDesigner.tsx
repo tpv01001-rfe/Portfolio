@@ -9,7 +9,14 @@ import type { DiscSpriteSettings, RimSettings } from "../../../shared/sprites/pr
 import SliderControl from "../../../shared/ui/controls/SliderControl";
 import ButtonControl from "../../../shared/ui/controls/ButtonControl";
 import SpriteMaterialPalette from "./SpriteMaterialPalette";
+import SpriteExportPanel from "./SpriteExportPanel";
+import ColorControl from "../../../shared/ui/controls/ColorControl";
+import SpriteTypeScriptPanel from "./SpriteTypeScriptPanel";
+import SpriteRecipePanel from "./SpriteRecipePanel";
+import type { DiscRecipe } from "../../../shared/sprites/recipes/discRecipe";
 import "./SpriteDesigner.css";
+import CheckboxControl from "../../../shared/ui/controls/CheckboxControl";
+import { SelectControl } from "../../../shared/ui/controls/SelectControl";
 
 const initialView: Viewport2D = { center: { x: 0, y: 0 }, scale: 45 };
 
@@ -79,6 +86,33 @@ export default function SpriteDesigner() {
         );
     }
 
+    // Exporten använder samma material och geometri som förhandsvisningen.
+    // Endast upplösningen ändras. Designerns state lämnas orört.
+    function createExportSprite(resolution: number) {
+
+        return createDiscSprite({
+            ...settings,
+            resolution,
+            rim: rimEnabled ? settings.rim : undefined
+        });
+    }
+
+    // Spara även den avstängda kantens material så att det kan redigeras igen.
+    function createRecipe(): DiscRecipe {
+        return {
+            format: "sprite-recipe",
+            version: 1,
+            kind: "disc",
+            rimEnabled,
+            settings: { ...settings, rim }
+        };
+    }
+
+    function importRecipe(recipe: DiscRecipe) {
+        setSettings(recipe.settings);
+        setRimEnabled(recipe.rimEnabled);
+    }
+
     function render(context: Canvas2DRenderContext) {
         drawSprite(context, {
             sprite,
@@ -88,6 +122,11 @@ export default function SpriteDesigner() {
             opacity: 1,
         });
     }
+
+    const resolutionOptions = [32, 64, 128, 256, 512, 1024].map(n => ({
+        value: n,
+        label: `${n} × ${n}`
+    }));
 
     return (
         <section className="sprite-designer">
@@ -135,22 +174,16 @@ export default function SpriteDesigner() {
                 <fieldset>
                     <legend>Geometri och färger</legend>
                     <div className="sprite-designer__colors">
-                        <label>
-                            Grundfärg
-                            <input
-                                type="color"
-                                value={settings.baseColor}
-                                onChange={e => update("baseColor", e.currentTarget.value)}
-                            />
-                        </label>
-                        <label>
-                            Kantfärg
-                            <input
-                                type="color"
-                                value={settings.borderColor}
-                                onChange={e => update("borderColor", e.currentTarget.value)}
-                            />
-                        </label>
+                        <ColorControl
+                            label="Grundfärg"
+                            value={settings.baseColor}
+                            onChange={value => update("baseColor", value)}
+                        />
+                        <ColorControl
+                            label="Kantfärg"
+                            value={settings.borderColor}
+                            onChange={value => update("borderColor", value)}
+                        />
                     </div>
                     {slider("borderWidth", "Kantbredd (andel av radien)", 0, 0.25, 0.005)}
                     {slider("curvature", "Välvning", 0, 1, 0.01)}
@@ -170,40 +203,37 @@ export default function SpriteDesigner() {
                 </fieldset>
                 <fieldset>
                     <legend>Kantens geometri och material</legend>
-                    <label>
-                        <input type="checkbox" checked={rimEnabled}
-                            onChange={e => setRimEnabled(e.currentTarget.checked)} />
-                        Ljussatt kant
-                    </label>
+                    <CheckboxControl
+                        label="Ljussatt kant"
+                        checked={rimEnabled}
+                        onChange={setRimEnabled}
+                    />
                     {rimEnabled && <>
                         {rimSlider("curvature", "Kantens välvning", 0, 1, 0.01)}
                         {rimSlider("ambient", "Ambient", 0, 1, 0.01)}
                         {rimSlider("diffuse", "Diffus", 0, 1, 0.01)}
                         {rimSlider("specular", "Spekulär", 0, 1, 0.01)}
                         {rimSlider("shininess", "Shininess", 1, 128, 1)}
-                        <label>
-                            Spekulär färg
-                            <input type="color" value={rim.specularColor}
-                                onChange={e => updateRim("specularColor", e.currentTarget.value)} />
-                        </label>
+                        <ColorControl
+                            label="Spekulär färg"
+                            value={rim.specularColor}
+                            onChange={value => updateRim("specularColor", value)}
+                        />
                     </>}
                 </fieldset>
                 <fieldset>
                     <legend>Bildresurs</legend>
-                    <label>
-                        Upplösning
-                        <select
-                            value={settings.resolution}
-                            onChange={e => update("resolution", Number(e.currentTarget.value))}
-                        >
-                            {[32, 64, 128, 256, 512, 1024].map(n => (
-                                <option key={n} value={n}>
-                                    {n} × {n}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
+                    <SelectControl
+                        label="Upplösning"
+                        value={settings.resolution}
+                        options={resolutionOptions}
+                        onChange={value => update("resolution", value)}
+                    />
                 </fieldset>
+
+                <SpriteExportPanel createExportSprite={createExportSprite} />
+                <SpriteRecipePanel createRecipe={createRecipe} onImport={importRecipe} />
+                <SpriteTypeScriptPanel createRecipe={createRecipe} />
             </div>
         </section>
     );
