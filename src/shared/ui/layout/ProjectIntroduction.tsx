@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 import "./ProjectIntroduction.css";
 
@@ -40,6 +40,17 @@ export function ProjectIntroduction({
     topics,
     status,
 }: ProjectIntroductionProps) {
+
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    function openImage() {
+        dialogRef.current?.showModal();
+    }
+
+    function closeImage() {
+        dialogRef.current?.close();
+    }
+
     return (
         <section className="project-introduction">
 
@@ -52,25 +63,25 @@ export function ProjectIntroduction({
 
                 <div className="project-introduction__title-row">
 
-    <h1 className="project-introduction__title">
-        {title}
-    </h1>
+                    <h1 className="project-introduction__title">
+                        {title}
+                    </h1>
 
-    {status && (
-        <span
-            className="project-introduction__status"
-            data-status={status}
-        >
-            <span
-                className="project-introduction__status-dot"
-                aria-hidden="true"
-            />
+                    {status && (
+                        <span
+                            className="project-introduction__status"
+                            data-status={status}
+                        >
+                            <span
+                                className="project-introduction__status-dot"
+                                aria-hidden="true"
+                            />
 
-            {projectStatusLabels[status]}
-        </span>
-    )}
+                            {projectStatusLabels[status]}
+                        </span>
+                    )}
 
-</div>
+                </div>
 
                 {subtitle && (
                     <p className="project-introduction__subtitle">
@@ -89,13 +100,28 @@ export function ProjectIntroduction({
                 <div className="project-introduction__content">
                     {children}
                 </div>
-
+                
                 {image && (
                     <figure className="project-introduction__figure">
-                        <img
-                            src={image.src}
-                            alt={image.alt}
-                        />
+                        <button
+                            type="button"
+                            className="project-introduction__image-trigger"
+                            aria-label={`Förstora bild: ${image.alt}`}
+                            aria-haspopup="dialog"
+                            onClick={openImage}
+                        >
+                            <img
+                                src={image.src}
+                                alt={image.alt}
+                            />
+
+                            <span
+                                className="project-introduction__image-icon"
+                                aria-hidden="true"
+                            >
+                                ⤢
+                            </span>
+                        </button>
 
                         {image.caption && (
                             <figcaption>
@@ -119,6 +145,41 @@ export function ProjectIntroduction({
                 </div>
             )}
 
+            {image && (
+                <dialog
+                    ref={dialogRef}
+                    className="project-introduction__image-dialog"
+                    aria-label={image.alt}
+                    onClick={event => {
+                        if (event.target === event.currentTarget) {
+                            closeImage();
+                        }
+                    }}
+                >
+                    <div className="project-introduction__image-modal">
+                        <button
+                            type="button"
+                            className="project-introduction__image-close"
+                            aria-label="Stäng bild"
+                            onClick={closeImage}
+                            autoFocus
+                        >
+                            ×
+                        </button>
+
+                        <img
+                            src={image.src}
+                            alt={image.alt}
+                        />
+
+                        {image.caption && (
+                            <p className="project-introduction__image-caption">
+                                {image.caption}
+                            </p>
+                        )}
+                    </div>
+                </dialog>
+            )}
         </section>
     );
 }

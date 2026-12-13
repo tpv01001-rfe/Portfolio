@@ -30,8 +30,8 @@ export function OdontographPage() {
             >
                 <p>
                     Odontograf är ett experimentellt projekt
-                    där historiska mönsterhjul återskapas och
-                    undersöks med hjälp av modern geometrisk
+                    där historiska mönsterhjul, för mekaniska pennor, 
+                    återskapas och undersöks med hjälp av modern geometrisk
                     modellering.
                 </p>
 

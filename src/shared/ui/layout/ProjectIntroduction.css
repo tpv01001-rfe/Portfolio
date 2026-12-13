@@ -251,3 +251,116 @@
         max-width: 560px;
     }
 }
+
+/* Klickbar introduktionsbild */
+
+.project-introduction__image-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.project-introduction__image-trigger:hover img {
+    border-color: #7194ac;
+}
+
+.project-introduction__image-trigger:focus-visible {
+    outline: 2px solid #7194ac;
+    outline-offset: 3px;
+}
+
+.project-introduction__image-icon {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #526273;
+    border-radius: 6px;
+    background: rgba(17, 27, 37, 0.85);
+    color: #dce7ef;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+/* Bildmodal */
+
+.project-introduction__image-dialog {
+    box-sizing: border-box;
+    max-width: 94vw;
+    max-height: 94dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #dce7ef;
+    overflow: auto;
+}
+
+.project-introduction__image-dialog::backdrop {
+    background: rgba(5, 10, 16, 0.88);
+    backdrop-filter: blur(4px);
+}
+
+.project-introduction__image-modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #354652;
+    border-radius: 12px;
+    background: #111b25;
+}
+
+.project-introduction__image-modal img {
+    display: block;
+    max-width: 100%;
+    max-height: 80dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.project-introduction__image-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #526273;
+    border-radius: 6px;
+    background: rgba(17, 27, 37, 0.9);
+    color: #dce7ef;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.project-introduction__image-close:hover {
+    background: #293b49;
+    border-color: #7194ac;
+}
+
+.project-introduction__image-close:focus-visible {
+    outline: 2px solid #7194ac;
+    outline-offset: 2px;
+}
+
+.project-introduction__image-caption {
+    margin: 0;
+    color: #aebdce;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+}
