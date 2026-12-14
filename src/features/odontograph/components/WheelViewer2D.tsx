@@ -33,6 +33,9 @@ export function WheelViewer2D({ wheel, title }: WheelViewer2DProps) {
     }
   }, [wheel]);
 
+  //useCallback används för att undvika onödiga renderingar av Canvas2D 
+  //när render-funktionen inte ändras. Spara referensen till render-funktionen mellan renderingar.
+  //Så länge contour och showPoints inte ändras, kommer render-funktionen att vara densamma.
   const render = useCallback(
     ({ ctx, viewport: currentViewport }: Canvas2DRenderContext) => {
       if (!contour || contour.points.length === 0) {
@@ -59,6 +62,7 @@ export function WheelViewer2D({ wheel, title }: WheelViewer2DProps) {
         return;
       }
 
+      //ritar kontrollpunkter
       ctx.fillStyle = "#f2b86a";
       const radius = 2.5 / currentViewport.scale;
 

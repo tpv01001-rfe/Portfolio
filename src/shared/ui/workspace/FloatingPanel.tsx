@@ -1,3 +1,5 @@
+import { ScrollArea } from "../scroll-area/ScrollArea";
+import { useDrag } from "../../interaction/drag/useDrag";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent, ReactNode } from "react";
 import ButtonControl from "../controls/ButtonControl";
@@ -8,7 +10,13 @@ export interface PanelPosition {
     readonly y: number;
 }
 
+export interface PanelSize { readonly width: number; readonly height: number; }
+
 interface FloatingPanelProps {
+    readonly resizable?: boolean;
+    readonly minWidth?: number;
+    readonly minHeight?: number;
+    readonly initialSize?: PanelSize;
     readonly title: string;
     readonly children: ReactNode;
     readonly position: PanelPosition;
@@ -25,11 +33,24 @@ export function FloatingPanel({
     position,
     onPositionChange,
     onClose,
+    resizable = false, minWidth = 240, minHeight = 160, initialSize,
 }: FloatingPanelProps) {
     const panelRef = useRef<HTMLElement>(null);
     const titleId = useId();
     const bodyId = useId();
     const [collapsed, setCollapsed] = useState(false);
+    const [size, setSize] = useState<PanelSize | undefined>(initialSize);
+    const resize = useDrag((_id, next) => setSize({ width: next.x, height: next.y }));
+    const resizeBindings = resize.bind("panel-size", () => ({
+        x: panelRef.current!.offsetWidth, y: panelRef.current!.offsetHeight,
+    }), p => p, next => {
+        const stage = panelRef.current?.offsetParent;
+        if (!(stage instanceof HTMLElement)) return next;
+        const maxW = Math.max(0, stage.clientWidth - position.x - margin);
+        const maxH = Math.max(0, stage.clientHeight - position.y - margin);
+        return { x: Math.min(maxW, Math.max(minWidth, next.x)),
+                 y: Math.min(maxH, Math.max(minHeight, next.y)) };
+    });
     const drag = useRef<{
         pointerId: number;
         offsetX: number;
@@ -105,7 +126,7 @@ export function FloatingPanel({
             ref={panelRef}
             className="floating-panel"
             aria-labelledby={titleId}
-            style={{ left: position.x, top: position.y }}
+            style={{ left: position.x, top: position.y, width: resizable && size ? size.width : undefined, height: resizable && size && !collapsed ? size.height : undefined }}
         >
             <header className="floating-panel__header">
                 <div
@@ -128,8 +149,11 @@ export function FloatingPanel({
                     onClick={onClose}>×</ButtonControl>
             </header>
             <div id={bodyId} className="floating-panel__body" hidden={collapsed}>
-                {children}
+                <ScrollArea className="floating-panel__scroll" contentClassName="floating-panel__content" label={title}>
+                    {children}
+                </ScrollArea>
             </div>
+            {resizable && !collapsed && <div className="floating-panel__resize" title="Dra för att ändra storlek" {...resizeBindings} />}
         </aside>
     );
 }

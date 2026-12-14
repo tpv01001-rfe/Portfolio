@@ -6,7 +6,7 @@ type Mapper = (client: Point2) => Point2;
 const clientPoint = (e: PointerEvent): Point2 => ({
     x: e.clientX, y: e.clientY
 });
-export function useDrag(onPosition: (id: string, position: Point2) => void) {
+export function useDrag(onPosition: (id: string, position: Point2) => void, onFinish?: (session: DragSession, cancelled: boolean) => void) {
 
     // En motorinstans per monterad komponent.
     const [controller] = useState(() => new DragController());
@@ -18,6 +18,8 @@ export function useDrag(onPosition: (id: string, position: Point2) => void) {
     // Behåll senaste callback utan att byta motorinstans.
     const callback = useRef(onPosition);
     callback.current = onPosition;
+    const finishCallback = useRef(onFinish);
+    finishCallback.current = onFinish;
 
     // Avsluta eller återställ innan pointer capture släpps.
     function finish(cancel: boolean, pointerId: number) {
@@ -33,6 +35,7 @@ export function useDrag(onPosition: (id: string, position: Point2) => void) {
         setLast(cancel ? "Avbruten" : result.phase === "pending" ? "Klick" : "Släppt");
         if (element?.hasPointerCapture(pointerId))
             element.releasePointerCapture(pointerId);
+        finishCallback.current?.(result, cancel);
     }
 
     // Escape och städning när komponenten avmonteras.
@@ -67,7 +70,7 @@ export function useDrag(onPosition: (id: string, position: Point2) => void) {
     }
 
     // Koppla samma motor till olika HTML- och SVG-element.
-    function bind(id: string, origin: Point2, map: Mapper, constraint?: DragConstraint) {
+    function bind(id: string, origin: Point2 | Mapper, map: Mapper, constraint?: DragConstraint) {
         return {
             onPointerDown(e: PointerEvent) {
 
@@ -76,7 +79,7 @@ export function useDrag(onPosition: (id: string, position: Point2) => void) {
                 if (e.button !== 0 || controller.current)
                     return;
                 const p = clientPoint(e);
-                const result = controller.begin(id, e.pointerId, p, map(p), origin, constraint);
+                const result = controller.begin(id, e.pointerId, p, map(p), typeof origin === "function" ? origin(p) : origin, constraint);
                 if (!result)
                     return;
                 e.currentTarget.setPointerCapture(e.pointerId);

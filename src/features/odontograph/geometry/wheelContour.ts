@@ -231,14 +231,18 @@ export function createWheelContour(
   }
 
   for (let i = 0; i < points.length; i++) {
+    //byger kanter
     const a = points[i];
-    const b = points[(i + 1) % points.length];
+    const b = points[(i + 1) % points.length]; //nästa punkt, wrap-around
 
+    
     for (let j = i + 2; j < points.length; j++) {
+      //Om kanterna delar punkt
       if (i === 0 && j === points.length - 1) {
         continue;
       }
 
+      //skapar jmf-kanter
       const c = points[j];
       const d = points[(j + 1) % points.length];
 

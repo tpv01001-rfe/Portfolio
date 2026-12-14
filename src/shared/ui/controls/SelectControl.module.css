@@ -141,3 +141,8 @@
   background: color-mix(in srgb, var(--input-accent, #4de3c3) 16%, transparent);
   color: #fff;
 }
+.menu.menuInline { position: static; margin-top: 6px; max-height: 180px; }
+
+.inlineSelect .trigger { padding: 0 7px; gap: 4px; border-radius: 6px; }
+.inlineSelect .option { padding: 5px; gap: 2px; }
+.inlineSelect .menu { padding: 3px; }

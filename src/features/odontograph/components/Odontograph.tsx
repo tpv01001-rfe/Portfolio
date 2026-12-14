@@ -31,6 +31,8 @@ import {
   lowerTeethInRange,
   type WheelFamily,
 } from "../model/patternWheel";
+import { InversePatternEditor, createInitialDraft, type SegmentDraft } from "./InversePatternEditor";
+import { constructWheelFromLineSegments } from "../model/inverseWheelConstruction";
 import { WheelViewer2D } from "./WheelViewer2D";
 
 interface WheelViewerProps {
@@ -101,7 +103,9 @@ export default function Odontograph() {
   const [activeTool, setActiveTool] = useState<string | null>(null);
   const [original] = useState(() => createReferenceWheel(createDemoPatternWheel()));
   const [lowerHalf, setLowerHalf] = useState(false);
-  const [mode, setMode] = useState<"reference" | "periodic">("reference");
+  const [mode, setMode] = useState<"reference" | "periodic" | "inverse">("reference");
+  const [draft, setDraft] = useState<SegmentDraft[]>(() => createInitialDraft(original.driveDiameterMm));
+  const [appliedDraft, setAppliedDraft] = useState(draft);
   const [positionCount, setPositionCount] = useState(36);
   const [topSpan, setTopSpan] = useState(2);
   const [bottomSpan, setBottomSpan] = useState(1);
@@ -145,10 +149,13 @@ export default function Odontograph() {
   // Samma konstruktion används av båda vyerna.
   const construction = useMemo(() => {
     try {
-      let wheel = mode === "reference" ? modified : applyToothPattern(
+      let wheel = mode === "inverse" ? constructWheelFromLineSegments(
+        modified, appliedDraft.map(row => ({ state: row.state, separateStart: row.separateStart, lengthMm: Number(row.length.replace(",", ".")) })),
+        { id: `${family}-inverse`, name: "Fritt linjemönster" }
+      ) : mode === "reference" ? modified : applyToothPattern(
         modified, periodicSpacing(positionCount, topSpan, bottomSpan), 36
       );
-      if (lowerHalf) wheel = lowerTeethInRange(wheel, Math.PI, TAU);
+      if (lowerHalf && mode !== "inverse") wheel = lowerTeethInRange(wheel, Math.PI, TAU);
       return { wheel, error: null };
     } catch (error) {
       return {
@@ -156,7 +163,7 @@ export default function Odontograph() {
         error: error instanceof Error ? error.message : "Okänt konstruktionsfel",
       };
     }
-  }, [modified, mode, positionCount, topSpan, bottomSpan, lowerHalf]);
+  }, [modified, mode, positionCount, topSpan, bottomSpan, lowerHalf, appliedDraft, family]);
 
   // Ett trianguleringsfel får inte hindra 2D-vyn.
   const meshes = useMemo(() => {
@@ -211,17 +218,18 @@ export default function Odontograph() {
           ]}
           onChange={changeFamily}
         />
-        <CheckboxControl
+        {mode !== "inverse" && <CheckboxControl
           label="Sänk upphöjda partier på halva hjulet"
           checked={lowerHalf}
           onChange={setLowerHalf}
-        />
+        />}
       </div>
 
       <Workspace
         toolbar={<ToolBar tools={tools} activeTool={activeTool} onToolChange={setActiveTool} />}
         overlay={activeTool && (
           <FloatingPanel
+            resizable
             title={activeTool === "construction" ? "Konstruktion" : "Taggens form"}
             position={panelPosition}
             onPositionChange={setPanelPosition}
@@ -237,7 +245,11 @@ export default function Odontograph() {
                   <ButtonControl variant="toggle" active={mode === "periodic"} onClick={() => { setMode("periodic"); setLowerHalf(false); }}>
                     Periodic spacing
                   </ButtonControl>
+                  <ButtonControl variant="toggle" active={mode === "inverse"} onClick={() => { setMode("inverse"); setLowerHalf(false); }}>
+                    Fritt linjemönster
+                  </ButtonControl>
                 </div>
+                {mode === "inverse" && <InversePatternEditor source={modified} draft={draft} onChange={setDraft} onApply={() => setAppliedDraft(draft)} pending={draft !== appliedDraft} />}
                 {mode === "periodic" && (
                   <div style={{ display: "grid", gap: 12, marginTop: 16 }}>
                     {([

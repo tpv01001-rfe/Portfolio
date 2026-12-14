@@ -22,6 +22,8 @@ interface SelectControlProps<T extends string | number> {
   onChange: (value: T) => void;
   placeholder?: string;
   placement?: "auto" | "top" | "bottom";
+  inlineMenu?: boolean;
+  ariaLabel?: string;
 }
 
 export function SelectControl<T extends string | number>({
@@ -31,6 +33,8 @@ export function SelectControl<T extends string | number>({
   onChange,
   placeholder = "Select an option",
   placement = "auto",
+  inlineMenu = false,
+  ariaLabel,
 }: SelectControlProps<T>) {
   const [open, setOpen] = useState(false);
 
@@ -180,7 +184,7 @@ const [openDirection, setOpenDirection] = useState<"top" | "bottom">("bottom");
   }, [open]);
 
   return (
-    <div ref={containerRef} className={styles.select}>
+    <div ref={containerRef} className={`${styles.select} ${inlineMenu ? styles.inlineSelect : ""}`}>
       {label && (
         <span className={styles.label}>
           {label}
@@ -191,6 +195,7 @@ const [openDirection, setOpenDirection] = useState<"top" | "bottom">("bottom");
         ref={buttonRef}
         type="button"
         className={styles.trigger}
+        aria-label={ariaLabel ?? label}
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls={open ? menuId : undefined}
@@ -218,6 +223,7 @@ const [openDirection, setOpenDirection] = useState<"top" | "bottom">("bottom");
   ref={menuRef}
   className={[
     styles.menu,
+    inlineMenu ? styles.menuInline : "",
     openDirection === "top" ? styles.menuTop : styles.menuBottom,
   ].join(" ")}
 >

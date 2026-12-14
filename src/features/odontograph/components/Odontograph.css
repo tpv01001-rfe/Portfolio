@@ -46,3 +46,32 @@
 .odontograph-tool__content button { white-space: normal; }
 .odontograph-note { opacity: .7; font-size: 12px; }
 .odontograph-empty { padding: 12px; }
+
+.inverse-editor { display: grid; gap: 8px; margin-top: 12px; font-size: 12px; }
+.inverse-editor p { margin: 0; overflow-wrap: anywhere; }
+.inverse-strip { display: flex; height: 12px; overflow: hidden; border-radius: 3px; background: #111923; }
+.inverse-strip span { flex-basis: 0; min-width: 0; }
+.inverse-strip .writing { background: #40c7c2; }
+.inverse-strip .lifted { background: #c9a35e; }
+.inverse-rows-scroll { max-height: 180px; }
+.inverse-rows { display: grid; gap: 4px; padding-right: 14px; }
+.inverse-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 4px; }
+.inverse-row input { min-width: 0; color: inherit; background: #111923; border: 1px solid #536170; border-radius: 4px; padding: 5px; }
+.inverse-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.inverse-paint-controls { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.inverse-paint-strip { position:relative; height:30px; cursor:crosshair; touch-action:none; user-select:none; }
+.inverse-paint-strip .too-short { background:#c94c4c; }
+.inverse-grid,.inverse-selection { position:absolute; inset:0; pointer-events:none; }
+.inverse-grid { background-image:linear-gradient(to right,rgba(0,0,0,.4) 1px,transparent 1px); }
+.inverse-selection { right:auto; background:rgba(255,255,255,.25); outline:1px solid white; outline-offset:-1px; }
+
+.inverse-cut { position:absolute; top:0; bottom:0; width:2px; background:#ff6868; pointer-events:none; z-index:2; }
+
+.inverse-paint-controls > * { flex: 1; min-width: 0; }
+.inverse-row { grid-template-columns: minmax(64px, 1fr) minmax(0, 2fr) 32px; }
+.inverse-row input { width:100%; box-sizing:border-box; }
+.inverse-actions .button-control { flex: 1 1 auto; }
+
+.inverse-row { align-items:start; }
+.inverse-row input { min-height:42px; }
+.inverse-row > .button-control { min-width:0; padding: 8px 4px; }
