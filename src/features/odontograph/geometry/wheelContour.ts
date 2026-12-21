@@ -101,21 +101,41 @@ export function createWheelContour(
   const intervals = [...wheel.intervals];
   const first = intervals[0];
   const last = intervals[intervals.length - 1];
-  if ((wheel.positionCount !== undefined || wheel.referencePositionCount !== undefined) && intervals.length > 1 &&
-      first.state === "lifted" && last.state === "lifted" && !first.separateStart) {
+
+  // På ett cirkulärt hjul gränsar det sista intervallet
+  // till det första vid övergången mellan 2π och 0.
+  //
+  // Om båda intervallen representerar ett lyft område
+  // och det inte finns en uttrycklig separation mellan
+  // dem, sammanfogas de till ett enda intervall.
+  if (
+    (wheel.positionCount !== undefined ||
+      wheel.referencePositionCount !== undefined) &&
+    intervals.length > 1 &&
+    first.state === "lifted" &&
+    last.state === "lifted" &&
+    !first.separateStart
+  ) {
+    // Ta bort det första och sista intervallet.
     intervals.shift();
     intervals.pop();
-    intervals.push({ ...last, endAngle: first.endAngle + TAU });
+
+    // Behåll det sista intervallets startvinkel,
+    // men förläng det in i det efterföljande varvet.
+    intervals.push({
+      ...last,
+      endAngle: first.endAngle + TAU
+    });
   }
   const referenceCount = wheel.referencePositionCount ??
     (wheel.positionCount !== undefined ? DEFAULT_REFERENCE_POSITION_COUNT : undefined);
 
   if (wheel.positionCount !== undefined &&
-      (!Number.isSafeInteger(wheel.positionCount) || wheel.positionCount <= 0)) {
+    (!Number.isSafeInteger(wheel.positionCount) || wheel.positionCount <= 0)) {
     throw new RangeError("Ogiltig konstruktionsdelning.");
   }
   if (referenceCount !== undefined &&
-      (!Number.isSafeInteger(referenceCount) || referenceCount <= 0)) {
+    (!Number.isSafeInteger(referenceCount) || referenceCount <= 0)) {
     throw new RangeError("Ogiltig referensdelning.");
   }
   const pitch = referenceCount === undefined ? undefined : TAU / referenceCount;
@@ -235,7 +255,7 @@ export function createWheelContour(
     const a = points[i];
     const b = points[(i + 1) % points.length]; //nästa punkt, wrap-around
 
-    
+
     for (let j = i + 2; j < points.length; j++) {
       //Om kanterna delar punkt
       if (i === 0 && j === points.length - 1) {
