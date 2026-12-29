@@ -17,12 +17,6 @@ export type Framebuffer = {
   depth: Float32Array;
 };
 
-/**
- * Skapar en framebuffer.
- *
- * Buffertarna är oberoende av Canvas 2D
- * och kan därför testas separat.
- */
 export function createFramebuffer(
   width: number,
   height: number
@@ -49,12 +43,8 @@ export function createFramebuffer(
   };
 }
 
-/**
- * Rensar färg- och djupbufferten.
- *
- * Infinity betyder att ingen geometri
- * ännu har skrivits till pixeln.
- */
+
+ //Infinity betyder att ingen geometri ännu har skrivits till pixeln.
 export function clearFramebuffer(
   framebuffer: Framebuffer,
   background: ColorRGBA = {

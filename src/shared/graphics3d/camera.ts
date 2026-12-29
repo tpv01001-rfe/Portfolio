@@ -43,6 +43,9 @@ export function createCamera3D(): Camera3D {
   };
 }
 
+// aspect är bildytans bredd/höjd-förhållande (width / height).
+// Används för att anpassa projektionen i horisontell led
+// så att modellens proportioner bevaras oavsett bildytans format.
 export function perspectiveMat4(
   fov: number,
   aspect: number,
@@ -78,16 +81,32 @@ export function getCameraMatrices(
   camera: Camera3D,
   aspect: number
 ): CameraMatrices {
-  // Kameran står på positiva Z-axeln och tittar mot -Z.
+  // Kameran är placerad på avståndet distance i positiv
+  // Z-riktning från target och tittar i negativ Z-riktning.
+  //
+  // Genom att subtrahera kamerans position uttrycker vi
+  // världens koordinater relativt kamerans origo.
   const view = translationMat4(
     -camera.target.x,
     -camera.target.y,
     -camera.distance - camera.target.z
   );
 
-  // I första versionen roterar vi modellen.
+
+  // I första versionen roterar vi modellen, inte kameran.
+  //
+  // Quaternionen omvandlas till en rotationsmatris som
+  // transformerar modellens lokala koordinater till
+  // världskoordinater.
   const model = quaternionToMat4(camera.rotation);
 
+
+  // Skapa perspektivprojektionsmatrisen utifrån kamerans
+  // synfält, bildytans proportioner samt närmaste och
+  // bortersta tillåtna djup.
+  //
+  // Transformerar från kamerakoordinater (view space)
+  // till homogena projektionskoordinater (clip space).
   const projection = perspectiveMat4(
     camera.fov,
     aspect,
@@ -95,13 +114,35 @@ export function getCameraMatrices(
     camera.far
   );
 
+
+  // Kombinera kameratransformationen och projektionen.
+  //
+  // Gör det möjligt att transformera en punkt direkt
+  // från världskoordinater till clip space.
   const viewProjection = multiplyMat4(
     projection,
     view
   );
 
-  const modelView = multiplyMat4(view, model);
 
+  // Kombinera modellrotationen och kameratransformationen.
+  //
+  // Modellens punkter roteras först och uttrycks därefter
+  // i kamerans koordinatsystem (view space).
+  const modelView = multiplyMat4(
+    view,
+    model
+  );
+
+
+  // Kombinera hela transformationskedjan.
+  //
+  // En punkt i modellens lokala koordinatsystem kan nu
+  // transformeras direkt till clip space med en enda
+  // matris-vektormultiplikation.
+  //
+  // Perspektivdivision och omvandling till skärmens
+  // pixelkoordinater utförs i ett senare steg.
   const modelViewProjection = multiplyMat4(
     projection,
     modelView
