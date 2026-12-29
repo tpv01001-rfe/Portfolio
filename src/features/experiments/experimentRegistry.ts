@@ -24,12 +24,12 @@ export const experimentRegistry = {
     icon: "▧",
     component: lazy(() => import("./sprite-lab/SpriteLab")),
   },
-    nurbs: {
-    title: "NURBS",
-    description: "Experiment med NURBS-kurvor och ytor.",
-    icon: "∿",
-    component: lazy(() => import("./nurbs/Nurbs")),
-  },
+  //   nurbs: {
+  //   title: "NURBS",
+  //   description: "Experiment med NURBS-kurvor och ytor.",
+  //   icon: "∿",
+  //   component: lazy(() => import("./nurbs/Nurbs")),
+  // },
 } satisfies Record<string, ExperimentDefinition>;
 
 export type ExperimentId = keyof typeof experimentRegistry;
